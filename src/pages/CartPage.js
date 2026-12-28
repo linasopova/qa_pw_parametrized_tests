@@ -1,4 +1,4 @@
-const { expect } = require('@playwright/test');
+const { expect, test } = require('@playwright/test');
 
 export class CartPage {
   constructor(page) {
@@ -82,12 +82,17 @@ export class CartPage {
     await this.page.reload();
   }
 
-  async clickRemoveAllEspressoButton() {
-    await this.removeAllEspressoButton.click();
+  removeAllButton(coffeeName) {
+    return this.page.getByRole('button', {
+      name: `Remove all ${coffeeName}`,
+      exact: true,
+    });
   }
 
-  async clickRemoveAllCappucinoButton() {
-    await this.removeAllCappuccinoButton.click();
+  async clickRemoveAllButton(coffeeName) {
+    await test.step(`Click the [Remove all ${coffeeName}] button`, async () => {
+      await this.removeAllButton(coffeeName).click();
+    });
   }
 
   async clickRemoveOneEspressoButton() {
