@@ -131,9 +131,9 @@ export class CartPage {
     await expect(this.coffeeListItemNameCell(name)).toContainText(name);
   }
 
-  // async assertEspressoNameIsContainsCorrectText() {
-  //   await expect(this.espressoName).toContainText('Espresso');
-  // }
+  async assertEspressoNameIsContainsCorrectText() {
+    await expect(this.espressoName).toContainText('Espresso');
+  }
 
   async assertCoffeeUnitContainsCorrectText(name, text) {
     await expect(this.coffeeListItemUnitCell(name)).toContainText(text);
@@ -159,9 +159,9 @@ export class CartPage {
     await expect(this.cappuccinoItem).toBeHidden();
   }
 
-  // async assertCappuccinoNameIsContainsCorrectText() {
-  //   await expect(this.cappuccinoName).toContainText('Cappuccino');
-  // }
+  async assertCappuccinoNameIsContainsCorrectText() {
+    await expect(this.cappuccinoName).toContainText('Cappuccino');
+  }
 
   async assertCappuccinoUnitContainsCorrectText(text) {
     await expect(this.cappuccinoUnit).toContainText(text);
